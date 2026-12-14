@@ -11,7 +11,7 @@ export const personalInfo = {
 
 export const heroStats = [
   { value: "22", label: "REST endpoints in production" },
-  { value: "3", label: "developers led on a team of 5" },
+  { value: "2,700+", label: "automated tests on the accounting platform" },
   { value: "23", label: "docs, runbooks and ADRs written" },
   { value: "3", label: "languages: Polish, Greek, English" }
 ];
@@ -56,8 +56,8 @@ export const caseStudies: CaseStudy[] = [
         text: "JWT with email 2FA, three-tier RBAC (Owner, Manager, Receptionist), CSRF protection and DB-backed rate limits."
       },
       {
-        title: "Production and team",
-        text: "Shipped on Azure Container Apps with Docker and 7 security headers. Led 3 developers and wrote 5 ADRs, runbooks and a debugging playbook."
+        title: "Production and docs",
+        text: "Shipped on Azure Container Apps with Docker and 7 security headers, backed by 5 ADRs, runbooks and a debugging playbook."
       }
     ],
     flowTitle: "Every request passes through",
@@ -191,7 +191,7 @@ export const projects: Project[] = [
 
 export const experience = [
   { role: "AI Consultant · Software Engineer", org: "Nova Constructions S.A. · software and AI", period: "2026 → now" },
-  { role: "Software Engineer, team lead", org: "Stealth startup · hotel operations SaaS", period: "Feb – Aug 2026" },
+  { role: "Software Engineer", org: "Stealth startup · hotel operations SaaS", period: "Feb – Aug 2026" },
   { role: "Hospitality, while studying", org: "Athens · teamwork under pressure", period: "2020 – 2025" }
 ];
 
