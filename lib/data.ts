@@ -18,8 +18,7 @@ export const heroStats = [
 
 export const currentRole = {
   role: "AI Consultant and Software Engineer",
-  company: "G-LOGIC S.A.",
-  group: "Nova Constructions S.A.",
+  company: "Nova Constructions S.A.",
   since: "Sep 2026"
 };
 
@@ -191,7 +190,7 @@ export const projects: Project[] = [
 ];
 
 export const experience = [
-  { role: "AI Consultant · Software Engineer", org: "G-LOGIC S.A. · Nova Constructions group", period: "2026 → now" },
+  { role: "AI Consultant · Software Engineer", org: "Nova Constructions S.A. · software and AI", period: "2026 → now" },
   { role: "Software Engineer, team lead", org: "Stealth startup · hotel operations SaaS", period: "Feb – Aug 2026" },
   { role: "Hospitality, while studying", org: "Athens · teamwork under pressure", period: "2020 – 2025" }
 ];

@@ -15,8 +15,8 @@ export function NowStrip() {
       <div className="lift flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-panel px-7 py-5">
         <p className="leading-relaxed">
           <span className="mr-4 font-mono text-sm text-coral">NOW</span>
-          {currentRole.role} at <span className="font-medium">{currentRole.company}</span>, the software company of the{" "}
-          <span className="font-medium">{currentRole.group}</span> group.
+          {currentRole.role} at <span className="font-medium">{currentRole.company}</span>, building the software and AI
+          tools the business runs on.
         </p>
         <p className="whitespace-nowrap font-mono text-sm text-muted">{currentRole.since} → present</p>
       </div>
@@ -30,7 +30,7 @@ export function DayJob() {
       <div className="reveal">
         <h2 className="text-[40px] font-semibold tracking-[-0.03em]">More from the day job</h2>
         <p className="mt-3 max-w-[640px] text-[17px] leading-relaxed text-muted">
-          Smaller systems I&apos;ve built at G-LOGIC that run every day.
+          Systems I&apos;ve built for Nova Constructions that keep the business running, every day.
         </p>
       </div>
       <div className="mt-9 grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))]">
