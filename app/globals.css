@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: dark;
+  --coral: #ff6f59;
 }
 
 html {
@@ -11,171 +12,131 @@ html {
 }
 
 body {
-  @apply bg-bg text-text antialiased;
+  @apply bg-ink font-sans text-bone antialiased;
   background-image:
-    radial-gradient(ellipse 60% 40% at 10% 0%, rgba(157, 155, 255, 0.10), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 95% 100%, rgba(197, 240, 107, 0.07), transparent 70%);
-  min-height: 100vh;
+    linear-gradient(rgba(233, 241, 240, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 241, 240, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: rgba(197, 240, 107, 0.28);
+  background: rgba(255, 111, 89, 0.35);
   color: #fff;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  @apply font-display;
-  letter-spacing: -0.02em;
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
-.section-heading {
-  @apply mb-6 text-2xl font-semibold tracking-tight text-white sm:text-3xl;
+/* Slashed zeros in code */
+.font-mono {
+  font-feature-settings: "zero" 1;
 }
 
-.panel {
-  @apply relative overflow-hidden rounded-2xl border border-white/[0.07] bg-surface/80 shadow-soft backdrop-blur;
-  container-type: inline-size;
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-sm text-coral;
+  }
+  .h-section {
+    @apply text-[clamp(36px,5vw,64px)] font-semibold leading-none tracking-[-0.03em];
+  }
+  .pill {
+    @apply whitespace-nowrap rounded-full border border-line px-3 py-1 text-sm text-mist transition duration-300 hover:-translate-y-0.5 hover:border-coral hover:bg-coral-tint;
+  }
+  .lift {
+    @apply transition duration-300 hover:-translate-y-1 hover:border-coral;
+  }
 }
 
-.panel::before {
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ping-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 111, 89, 0.6); }
+  100% { box-shadow: 0 0 0 12px rgba(255, 111, 89, 0); }
+}
+@keyframes draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes flow {
+  0%, 14% { border-color: var(--coral); background: #2a2321; }
+  26%, 100% { border-color: #1e3639; background: #0b1a1c; }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.ping { animation: ping-ring 1.8s ease-out infinite; }
+.caret { animation: blink 1s steps(1) infinite; }
+.flow-step { animation: flow 6s linear infinite; }
+
+.draw { position: relative; display: inline-block; }
+.draw::after {
   content: "";
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.04), transparent 40%);
+  left: 0;
+  right: 0;
+  bottom: -0.04em;
+  height: 0.07em;
+  background: var(--coral);
+  transform-origin: left;
+  animation: draw 0.9s 1s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 
-.blueprint-canvas {
-  position: relative;
+/* Underline that sweeps in from the left */
+.ul {
+  background: linear-gradient(var(--coral), var(--coral)) left bottom / 0 2px no-repeat;
+  transition: background-size 0.4s, color 0.2s;
 }
+.ul:hover { background-size: 100% 2px; }
 
-.blueprint-canvas::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: radial-gradient(circle at center, black 20%, transparent 90%);
-  opacity: 0.5;
-}
+/* Primary button */
+.btn { transition: transform 0.25s, box-shadow 0.25s; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -12px rgba(255, 111, 89, 0.75); }
+.btn .ar { display: inline-block; transition: transform 0.3s; }
+.btn:hover .ar { transform: translateX(5px); }
 
-.blueprint-canvas > section {
-  content-visibility: auto;
-  contain-intrinsic-size: 640px;
-}
+/* Project cards */
+.card { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.45s, box-shadow 0.45s; }
+.card:hover { transform: translateY(-8px); border-color: #3c4f4c; box-shadow: 0 36px 70px -34px rgba(255, 111, 89, 0.45); }
+.card .shot { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.card:hover .shot { transform: scale(1.05); }
+.card .phone { transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.card:hover .phone { transform: translateY(-40%) rotate(-4deg); }
+.card .go { display: inline-block; transition: transform 0.3s; }
+.card:hover .go { transform: translate(4px, -4px); }
 
-.blueprint-canvas > section:first-child {
-  content-visibility: visible;
-}
+/* Portrait */
+.photo { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.7s; box-shadow: 0 40px 80px -30px rgba(255, 111, 89, 0.45); }
+.photo:hover { transform: rotate(-2deg) scale(1.02); box-shadow: 0 50px 90px -30px rgba(255, 111, 89, 0.65); }
 
-.magnetic-target {
-  transition: transform 0.18s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
+/* List rows nudge right */
+.row { transition: padding-left 0.35s; }
+.row:hover { padding-left: 12px; }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 260ms;
-}
-
-@container (max-width: 460px) {
-  .panel {
-    border-radius: 0.9rem;
-  }
-
-  .panel h4 {
-    font-size: 1.03rem;
-    line-height: 1.4rem;
-  }
-
-  .panel p,
-  .panel li,
-  .panel a {
-    font-size: 0.86rem;
-  }
-}
-
+/* Scroll reveal where supported */
 @supports (animation-timeline: view()) {
-  .blueprint-canvas > section {
-    animation-name: sectionReveal;
-    animation-fill-mode: both;
-    animation-duration: 1ms;
+  .reveal {
+    animation: rise linear both;
     animation-timeline: view();
-    animation-range: entry 10% cover 34%;
-  }
-}
-
-@media (pointer: fine) {
-  body {
-    cursor: auto;
-  }
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
-}
-
-.hero-noise::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image:
-    linear-gradient(rgba(197, 240, 107, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(197, 240, 107, 0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(circle at 60% 40%, black 24%, transparent 72%);
-  animation: heroGridShift 18s linear infinite;
-}
-
-@keyframes heroGridShift {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(8px, -6px, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes sectionReveal {
-  from {
-    opacity: 0.5;
-    transform: translateY(24px) scale(0.992);
-    filter: saturate(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: saturate(1);
+    animation-range: entry 0% entry 30%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-noise::after {
-    animation: none;
-  }
-
-  body {
-    cursor: auto;
-  }
-
-  .magnetic-target {
-    transition: none;
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

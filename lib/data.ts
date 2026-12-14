@@ -1,231 +1,215 @@
 export const personalInfo = {
   name: "Kacper Dula",
   title: "Software Engineer",
-  subtitle: "Building scalable, secure, multi-tenant systems.",
-  intro:
-    "Software Engineer with a strong academic foundation in Computer Science and hands-on experience shipping full-stack applications to production.",
   location: "Athens, Greece",
-  phone: "+30 694 525 8923",
+  coordinates: "37.98° N, 23.73° E",
   email: "kacper.dula.dev@gmail.com",
   linkedin: "https://www.linkedin.com/in/kacper-dula/",
   github: "https://github.com/KacperDula",
-  militaryService: "Completed"
+  status: "Open to interesting projects and collaborations"
 };
 
-export const about = [
-  personalInfo.intro,
-  "Currently working as an AI Consultant - Software Engineer at G-LOGIC S.A., integrating AI-driven solutions into business workflows and applications.",
-  "Experienced with Next.js, TypeScript, PostgreSQL, ASP.NET Core, Spring Boot, React, and REST APIs. Reliable, collaborative, and driven to build products that solve real problems."
+export const heroStats = [
+  { value: "22", label: "REST endpoints in production" },
+  { value: "3", label: "developers led on a team of 5" },
+  { value: "23", label: "docs, runbooks and ADRs written" },
+  { value: "3", label: "languages: Polish, Greek, English" }
 ];
 
-export const experience = [
+export const currentRole = {
+  role: "AI Consultant and Software Engineer",
+  company: "G-LOGIC S.A.",
+  group: "Nova Constructions S.A.",
+  since: "Sep 2026"
+};
+
+export type FlowStep = { label: string; note: string; highlight?: boolean; mono?: boolean };
+export type CaseStudy = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  stats?: { value: string; label: string }[];
+  points: { title: string; text: string }[];
+  flowTitle: string;
+  flow: FlowStep[];
+  stack: string[];
+};
+
+export const caseStudies: CaseStudy[] = [
   {
-    role: "AI Consultant - Software Engineer",
-    company: "G-LOGIC S.A.",
-    period: "Sep 2026 - Present",
-    details: [
-      "Providing AI consulting and software engineering support, integrating AI-driven solutions into business workflows and applications."
-    ]
+    id: "work",
+    eyebrow: "Case study 01",
+    title: "A multi-tenant hotel operations platform, secured layer by layer.",
+    intro:
+      "At a stealth startup I built the SaaS behind guest check-in and hotel admin: one codebase, many hotels, and no way for one tenant to see another's data.",
+    points: [
+      {
+        title: "Tenant isolation",
+        text: "Every one of 22 endpoints and 7 tables is scoped by hotelId, enforced in the data layer."
+      },
+      {
+        title: "Safe guest check-in",
+        text: "Salted SHA-256 ID verification, Zod validation, input sanitization and rate limiting against brute-force and XSS."
+      },
+      {
+        title: "Locked-down admin",
+        text: "JWT with email 2FA, three-tier RBAC (Owner, Manager, Receptionist), CSRF protection and DB-backed rate limits."
+      },
+      {
+        title: "Production and team",
+        text: "Shipped on Azure Container Apps with Docker and 7 security headers. Led 3 developers and wrote 5 ADRs, runbooks and a debugging playbook."
+      }
+    ],
+    flowTitle: "Every request passes through",
+    flow: [
+      { label: "Incoming request", note: "HTTPS · CSP · HSTS" },
+      { label: "Rate limit", note: "DB-backed" },
+      { label: "CSRF + Zod validation", note: "sanitized" },
+      { label: "JWT + email 2FA → RBAC", note: "3 roles" },
+      { label: "WHERE hotel_id = :tenant", note: "isolated", highlight: true, mono: true },
+      { label: "Azure PostgreSQL", note: "Drizzle ORM" }
+    ],
+    stack: ["Next.js 16", "TypeScript", "PostgreSQL", "Docker", "Azure"]
   },
   {
-    role: "Software Engineer",
-    company: "Stealth Startup - Multi-Tenant Hotel Operations SaaS",
-    period: "Feb 2026 - Aug 2026",
-    details: [
-      "Building a multi-tenant SaaS platform (Next.js 16, TypeScript, PostgreSQL, Drizzle ORM) with 22 REST API endpoints, 7 database tables, and tenant isolation via hotelId scoping on every query",
-      "Designed a secure guest check-in flow with hashed ID verification (SHA-256 + salt), Zod schema validation, input sanitization, and rate limiting to prevent brute-force and XSS attacks",
-      "Built an admin panel with JWT + email 2FA, 3-tier RBAC (Owner/Manager/Receptionist), CSRF protection, and DB-backed rate limiting across all state-changing endpoints",
-      "Deployed to production on Azure Container Apps + Azure PostgreSQL + Container Registry with Docker; added 7 security headers (CSP, HSTS, X-Frame-Options) and fail-fast env validation",
-      "Leading 3 developers in a 5-person team; authored 23 docs including 5 architecture decision records, operational runbooks, a debugging playbook, and 20 system invariant rules"
-    ]
-  },
-  {
-    role: "Hospitality Industry",
-    company: "Athens, Greece",
-    period: "Jun 2020 - Dec 2025",
-    details: [
-      "Worked in fast-paced environments while completing studies",
-      "Developed teamwork, communication, and time management skills"
-    ]
+    id: "work-2",
+    eyebrow: "Case study 02",
+    title: "A complete Greek accounting platform, rebuilt in .NET for the cloud.",
+    intro:
+      "General ledger, VAT returns, payroll and myDATA e-invoicing for the Greek tax authority. Every number comes from a tested C# core; the React UI never calculates on its own.",
+    stats: [
+      { value: "35k", label: "lines of C# accounting core" },
+      { value: "356", label: "API functions" },
+      { value: "22", label: "screen modules" },
+      { value: "2,700+", label: "automated tests" }
+    ],
+    points: [
+      {
+        title: "Real filings, accepted",
+        text: "VAT returns, monthly payroll certificates and contractor tax files tested end to end against the tax authority's portals."
+      },
+      {
+        title: "Human in the loop",
+        text: "Nothing is submitted on its own. The app prepares everything, and the accountant always presses Submit."
+      },
+      {
+        title: "Built by an AI agent team",
+        text: "A multi-agent Claude Code workflow (planner, builder, reviewer, tester) with strict rules: when a rule is uncertain, the agent asks."
+      }
+    ],
+    flowTitle: "Every release goes through",
+    flow: [
+      { label: "git push → pull request", note: "review", mono: true },
+      { label: "CI: xUnit · Vitest · Playwright", note: "2,700+ tests", mono: true },
+      { label: "terraform plan", note: "infra diff", mono: true },
+      { label: "terraform apply → staging", note: "auto", mono: true },
+      { label: "tag v* → production", note: "approved", highlight: true, mono: true }
+    ],
+    stack: [".NET 9", "C#", "React 19", "TypeScript", "Terraform", "Azure", "GitHub Actions"]
   }
 ];
 
-export const skills = {
-  Languages: ["TypeScript", "JavaScript", "C#", "Java", "Python", "PHP", "SQL", "C/C++"],
-  Frameworks: [
-    "Next.js",
-    "React.js",
-    "ASP.NET Core",
-    "Entity Framework Core",
-    "Spring Boot",
-    "Tailwind CSS"
-  ],
-  "Cloud & Databases": [
-    "Azure Container Apps",
-    "Azure PostgreSQL",
-    "Azure Container Registry",
-    "PostgreSQL",
-    "Drizzle ORM",
-    "SQLite",
-    "MySQL",
-    "SQL Server"
-  ],
-  Security: [
-    "JWT authentication",
-    "RBAC",
-    "CSRF protection",
-    "Rate limiting",
-    "Input sanitization",
-    "CSP / HSTS headers",
-    "SHA-256 hashing"
-  ],
-  "Web & APIs": [
-    "REST APIs",
-    "WebSockets",
-    "Zod validation",
-    "HTML5",
-    "CSS3",
-    "Bootstrap"
-  ],
-  "Data / ML": ["Pandas", "NumPy", "Scikit-Learn"],
-  "Tools & Concepts": [
-    "Git & GitHub",
-    "Docker",
-    "Azure CLI",
-    "Docusaurus",
-    "OOP principles",
-    "Agile workflows"
-  ]
-};
-
-export type ProjectShot = { src: string; alt: string };
+export const dayJob = [
+  {
+    tag: "ERP bridges",
+    title: "Store-to-ERP integrations",
+    text: "Python and SQL Server services that move daily sales, delivery-platform orders and product data between a restaurant group's stores and its ERP. Scheduled, idempotent, all-or-nothing writes.",
+    stack: "Python · SQL Server · REST"
+  },
+  {
+    tag: "AI + finance",
+    title: "Bank reconciliation assistant",
+    text: "Matches bank-statement lines to ledger accounts and suggests up to three, each with a confidence score and a reason. The accountant approves; learned rules were right 97% of the time on test data.",
+    stack: "TypeScript · Supabase · AI"
+  },
+  {
+    tag: "Real time",
+    title: "Live sales dashboards",
+    text: "Revenue, receipts and channel split per store, refreshed every 10 seconds, with an alert when a normally busy store suddenly goes quiet.",
+    stack: "React · read-only API · caching"
+  },
+  {
+    tag: "Automation",
+    title: "WhatsApp lead CRM",
+    text: "A bot that qualifies leads from Meta ads, routes them to the right salesperson and books meetings in their calendars, in English and Arabic. Used daily by an 18-person sales team.",
+    stack: "Python · WhatsApp API · CRM"
+  }
+];
 
 export type Project = {
+  number: string;
+  kind: string;
   title: string;
-  tagline?: string;
   description: string;
   repo: string;
   stack: string[];
-  /** First desktop shot is the cover; `mobile` sits on top of it in a phone frame. */
-  shots?: { desktop: ProjectShot[]; mobile?: ProjectShot };
+  cover?: { src: string; alt: string };
+  phone?: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
   {
+    number: "01",
+    kind: "Full-stack",
     title: "GreenPeak Solutions",
-    tagline: "Full-stack marketing site, blog engine & admin CMS",
-    description:
-      "Full-stack TypeScript platform for small-business marketing: React marketing site, Markdown blog with categories and search, lead-capture form with SMTP notifications, and a JWT-secured admin workspace for publishing content.",
+    description: "Marketing site, Markdown blog and a JWT-secured admin CMS for small businesses.",
     repo: "https://github.com/KacperDula/GreenPeak-Solutions",
-    stack: ["React", "TypeScript", "Express", "SQLite", "Tailwind", "JWT"],
-    shots: {
-      desktop: [
-        { src: "/projects/greenpeak/home.jpg", alt: "GreenPeak home page hero" },
-        { src: "/projects/greenpeak/services.jpg", alt: "GreenPeak services page" },
-        { src: "/projects/greenpeak/blog.jpg", alt: "GreenPeak blog with category filters" },
-        { src: "/projects/greenpeak/blog-post.jpg", alt: "GreenPeak blog post page" },
-        { src: "/projects/greenpeak/about.jpg", alt: "GreenPeak about page" },
-        { src: "/projects/greenpeak/contact.jpg", alt: "GreenPeak contact form" },
-        { src: "/projects/greenpeak/admin.jpg", alt: "GreenPeak admin login" }
-      ],
-      mobile: { src: "/projects/greenpeak/home-mobile.jpg", alt: "GreenPeak home page on mobile" }
-    }
+    stack: ["React", "TypeScript", "Express", "SQLite"],
+    cover: { src: "/img/greenpeak-home.webp", alt: "GreenPeak home page" },
+    phone: { src: "/img/greenpeak-mobile.webp", alt: "GreenPeak on mobile" }
   },
   {
-    title: "React Analytics Dashboard",
-    tagline: "Live KPIs, charts & activity feeds",
+    number: "02",
+    kind: "Machine learning",
+    title: "SalaryScope",
     description:
-      "Responsive analytics dashboard: KPI cards, area, radar and donut charts, sales tables and activity feeds built from 20+ reusable React components.",
-    repo: "https://github.com/KacperDula/React-Analytics-Dashboard",
-    stack: ["React", "ApexCharts", "ECharts", "Bootstrap 5", "REST API"],
-    shots: {
-      desktop: [
-        { src: "/projects/analytics/overview.jpg", alt: "Analytics dashboard overview with KPI cards and reports chart" },
-        { src: "/projects/analytics/sales-traffic.jpg", alt: "Analytics dashboard top-selling table and website traffic chart" }
-      ],
-      mobile: { src: "/projects/analytics/reports-mobile.jpg", alt: "Analytics dashboard reports chart on mobile" }
-    }
-  },
-  {
-    title: "Mini Quiz App",
-    tagline: "React fundamentals assessment",
-    description:
-      "10-question React fundamentals quiz with progress tracking, instant scoring and a restart flow — a deliberately small component tree with all state in one place.",
-    repo: "https://github.com/KacperDula/Mini-Quiz-App-Skill4Jobs-SEVOPA",
-    stack: ["React 19", "Vite", "Accessible UI"],
-    shots: {
-      desktop: [
-        { src: "/projects/mini-quiz/mid-quiz.jpg", alt: "Mini Quiz mid-quiz question with a selected answer" },
-        { src: "/projects/mini-quiz/question.jpg", alt: "Mini Quiz first question" },
-        { src: "/projects/mini-quiz/result.jpg", alt: "Mini Quiz final score screen" }
-      ],
-      mobile: { src: "/projects/mini-quiz/result-mobile.jpg", alt: "Mini Quiz final score on mobile" }
-    }
-  },
-  {
-    title: "GameStore Minimal API",
-    description:
-      "Lightweight REST API built with ASP.NET Core, EF Core, and SQLite. Demonstrates clean backend architecture patterns suitable for small storefront systems.",
-    repo: "https://github.com/KacperDula/GameStore-Minimal-API",
-    stack: ["ASP.NET Core", "EF Core", "SQLite", "REST API"]
-  },
-  {
-    title: "Chat Application",
-    description:
-      "Real-time chat app with WebSocket communication (Ratchet), MySQL persistence, and email-verified user onboarding.",
-    repo: "https://github.com/KacperDula/Chat-Application",
-    stack: ["PHP", "Ratchet", "WebSockets", "MySQL"]
-  },
-  {
-    title: "SalaryScope - Salary Prediction",
-    tagline: "ML model served via Flask",
-    description:
-      "Machine learning web app that predicts salaries from experience, education and job title, with a benchmark chart comparing the prediction to junior, mid and senior levels. Dockerized and deployed on Cloud Run.",
+      "Predicts salaries from experience, education and title, benchmarked against junior, mid and senior levels.",
     repo: "https://github.com/KacperDula/SalaryPrediction-Python",
-    stack: ["Python", "Scikit-Learn", "Pandas", "Flask", "Docker"],
-    shots: {
-      desktop: [
-        { src: "/projects/salary/benchmark.jpg", alt: "SalaryScope prediction with salary benchmark chart" },
-        { src: "/projects/salary/prediction.jpg", alt: "SalaryScope job details form and predicted salary" },
-        { src: "/projects/salary/home.jpg", alt: "SalaryScope landing view" }
-      ],
-      mobile: { src: "/projects/salary/prediction-mobile.jpg", alt: "SalaryScope prediction on mobile" }
-    }
+    stack: ["Python", "scikit-learn", "Flask", "Docker", "Cloud Run"],
+    cover: { src: "/img/salary-benchmark.webp", alt: "SalaryScope prediction with benchmark chart" },
+    phone: { src: "/img/salary-mobile.webp", alt: "SalaryScope on mobile" }
+  },
+  {
+    number: "03",
+    kind: "Front end",
+    title: "React Analytics Dashboard",
+    description: "KPI cards, live charts and activity feeds from 20+ reusable components.",
+    repo: "https://github.com/KacperDula/React-Analytics-Dashboard",
+    stack: ["React", "ApexCharts", "ECharts", "REST"],
+    cover: { src: "/img/analytics-overview.webp", alt: "Analytics dashboard overview" },
+    phone: { src: "/img/analytics-mobile.webp", alt: "Analytics dashboard on mobile" }
+  },
+  {
+    number: "04",
+    kind: "Back end",
+    title: "GameStore Minimal API",
+    description: "A lean REST API showing clean backend architecture for a small storefront.",
+    repo: "https://github.com/KacperDula/GameStore-Minimal-API",
+    stack: ["ASP.NET Core", "EF Core", "SQLite"]
   }
+];
+
+export const experience = [
+  { role: "AI Consultant · Software Engineer", org: "G-LOGIC S.A. · Nova Constructions group", period: "2026 → now" },
+  { role: "Software Engineer, team lead", org: "Stealth startup · hotel operations SaaS", period: "Feb – Aug 2026" },
+  { role: "Hospitality, while studying", org: "Athens · teamwork under pressure", period: "2020 – 2025" }
+];
+
+export const toolkit = [
+  { group: "Build", items: "C# / .NET 9, TypeScript, React, Next.js, ASP.NET Core" },
+  { group: "Secure", items: "JWT + 2FA, RBAC, CSRF, rate limiting, CSP / HSTS" },
+  { group: "Data and AI", items: "PostgreSQL, Drizzle, SQL Server, Pandas, scikit-learn" },
+  { group: "Ship", items: "Terraform, Docker, Azure, GitHub Actions" }
 ];
 
 export const education = [
-  {
-    degree: "Professional Certification - IT Applications Developer",
-    school: "Athens University of Economics and Business",
-    period: "Feb 2026",
-    points: [
-      "Team-based labs using Spring Boot, React, and SQL Server",
-      "Workshops in software architecture, REST API security, and UX/UI",
-      "Enterprise-style development with Git/GitHub"
-    ]
-  },
-  {
-    degree: "BSc Computer Science",
-    school: "University of Derby (Athens Campus)",
-    period: "Jun 2025",
-    points: [
-      "Second Class Honours (1st Division)",
-      "Software engineering, algorithms, databases, AI, and web technologies",
-      "Final-year project: ML-powered recommendation system"
-    ]
-  }
+  { title: "BSc Computer Science, 2:1", where: "University of Derby, Athens · 2025" },
+  { title: "IT Applications Developer", where: "Athens Univ. of Economics and Business · 2026" }
 ];
 
-export const languages = ["Polish (Native)", "Greek (Native)", "English (Fluent)"];
-
-export const sectionIds = [
-  "home",
-  "about",
-  "experience",
-  "projects",
-  "skills",
-  "education",
-  "languages",
-  "contact"
-] as const;
+export const languages = [
+  { name: "Polish", level: "native" },
+  { name: "Greek", level: "native" },
+  { name: "English", level: "fluent" }
+];

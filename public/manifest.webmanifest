@@ -1,11 +1,11 @@
 {
-  "name": "Kacper Dula Portfolio",
-  "short_name": "KacperDula",
-  "description": "Backend-focused software engineer portfolio with interactive frontend experiences.",
+  "name": "Kacper Dula",
+  "short_name": "Kacper Dula",
+  "description": "Kacper Dula, software engineer in Athens.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0c0c0f",
-  "theme_color": "#0c0c0f",
+  "background_color": "#0B1A1C",
+  "theme_color": "#0B1A1C",
   "icons": [
     {
       "src": "/pwa-192.svg",

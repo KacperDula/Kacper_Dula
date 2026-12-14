@@ -2,27 +2,28 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
-  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        bg: "#0c0c0f",
-        surface: "#17171c",
-        accent: "#c5f06b",
-        "accent-2": "#9d9bff",
-        text: "#e8e8ec",
-        muted: "#9d9daa"
+        ink: "#0B1A1C",
+        panel: "#102427",
+        "panel-2": "#16302F",
+        line: "#1E3639",
+        "line-strong": "#3C4F4C",
+        bone: "#E9F1F0",
+        mist: "#B9CBC8",
+        muted: "#9DB2AF",
+        dim: "#5F7A77",
+        coral: "#FF6F59",
+        "coral-ink": "#3A0F08",
+        "coral-tint": "#2A2321"
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-sans)", "ui-sans-serif", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"]
+        sans: ['"Space Grotesk Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"]
       },
-      boxShadow: {
-        soft: "0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 40px rgba(0,0,0,0.35)"
-      },
-      backgroundImage: {
-        grid: "linear-gradient(to right, rgba(197,240,107,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(197,240,107,0.05) 1px, transparent 1px)"
+      maxWidth: {
+        site: "1264px"
       }
     }
   },
